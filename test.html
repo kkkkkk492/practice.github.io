@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>超シンプルじゃんけん</title>
+</head>
+<body>
+
+    <h1>じゃんけんゲーム</h1>
+
+    <button onclick="janken('グー')">グー</button>
+    <button onclick="janken('チョキ')">チョキ</button>
+    <button onclick="janken('パー')">パー</button>
+
+    <p id="result">ボタンを押してね！</p>
+
+    <script>
+        function janken(myHand) {
+            const hands = ['グー', 'チョキ', 'パー'];
+            // 相手の手をランダムに選ぶ（0〜2の数字を作って配列から出す）
+            const cpuHand = hands[Math.floor(Math.random() * 3)];
+            
+            let msg = `あなたは「${myHand}」、相手は「${cpuHand}」を出しました。`;
+
+            // 判定
+            if (myHand === cpuHand) {
+                msg += " 結果は【あいこ】です。";
+            } else if (
+                (myHand === 'グー' && cpuHand === 'チョキ') ||
+                (myHand === 'チョキ' && cpuHand === 'パー') ||
+                (myHand === 'パー' && cpuHand === 'グー')
+            ) {
+                msg += " 結果は【あなたの勝ち】です！";
+            } else {
+                msg += " 結果は【あなたの負け】です。";
+            }
+
+            // 画面に表示
+            document.getElementById('result').innerText = msg;
+        }
+    </script>
+
+</body>
+</html>
